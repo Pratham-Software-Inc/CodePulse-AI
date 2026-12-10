@@ -7,6 +7,15 @@ import dotenv from 'dotenv';
 // Removed debug console logs for CI/production cleanliness
 
 const ENV_PATH = path.resolve(__dirname, '.env');
+const ENV_EXAMPLE_PATH = path.resolve(__dirname, '.env.example');
+
+// .env is gitignored and only exists once you create it (or save settings
+// in the app). Until then, fall back to the defaults in .env.example so a
+// fresh clone works out of the box.
+const readEnvConfig = () => {
+  const source = fs.existsSync(ENV_PATH) ? ENV_PATH : ENV_EXAMPLE_PATH;
+  return fs.existsSync(source) ? dotenv.parse(fs.readFileSync(source)) : {};
+};
 
 export default defineConfig({
   plugins: [
@@ -17,7 +26,7 @@ export default defineConfig({
         server.middlewares.use('/api/config', async (req, res, next) => {
           try {
             if (req.method === 'GET') {
-              const current = dotenv.parse(fs.readFileSync(ENV_PATH));
+              const current = readEnvConfig();
               res.setHeader('Content-Type', 'application/json');
               res.end(JSON.stringify(current));
 
@@ -31,7 +40,7 @@ export default defineConfig({
                 try {
                   const data = JSON.parse(body);
 
-                  const existing = dotenv.parse(fs.readFileSync(ENV_PATH));
+                  const existing = readEnvConfig();
 
                   const merged = { ...existing, ...data };
                   const mergedContent = Object.entries(merged)

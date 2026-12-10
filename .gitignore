@@ -6,3 +6,4 @@ dist-ssr
 .DS_Store
 playwright-report
 test-results
+.env

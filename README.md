@@ -123,16 +123,22 @@ You can configure the OpenAI API settings using either of the following two meth
 5. Click Save
 
 ***Method 2: Using the .env File***
-Update `.env` file in the root directory and configure the following variables:
+Copy the template to `.env` in the root directory, then fill in your values:
+
+```bash
+cp .env.example .env
+```
 
 ```
-AZURE_OPENAI_API_KEY=your_api_key_here
-AZURE_OPENAI_ENDPOINT=your_endpoint_here
-AZURE_OPENAI_API_VERSION=2024-02-15-preview
-VITE_AZURE_OPENAI_API_TOKEN_SIZE=token_size
-VITE_AZURE_OPENAI_API_BATCH_SIZE=batch_size
-
+VITE_AZURE_OPENAI_API_KEY=your_api_key_here
+VITE_AZURE_OPENAI_ENDPOINT=your_endpoint_here
+VITE_AZURE_OPENAI_API_VERSION=2025-01-01-preview
+VITE_AZURE_OPENAI_MODEL=o3-mini
+VITE_AZURE_OPENAI_API_TOKEN_SIZE=100000
+VITE_AZURE_OPENAI_API_BATCH_SIZE=10
 ```
+
+`.env` is gitignored, so your API key is never committed. Until you create it, the app uses the defaults from `.env.example`, and saving settings in the configuration screen creates `.env` for you.
 ### Verify OpenAI Configurations
 After Saving again reach on OpenConfig Screen
 Click `Test Connection`
@@ -159,7 +165,7 @@ CodePulse-AI/
 ├── Dockerfile         # Docker configuration
 ├── package.json       # Project dependencies and scripts
 ├── README.md          # Project documentation
-├── .env               # Environment variables
+├── .env.example       # Environment variable template (copy to .env)
 ├── tsconfig*.json     # TypeScript configuration files
 ├── vite.config.ts     # Vite build configuration
 ├── tailwind.config.js # Tailwind CSS configuration
@@ -172,7 +178,7 @@ CodePulse-AI/
 
 ### Common Issues
 1. **API Key Not Found:**
-   - Ensure your `.env` file contains the correct API key and endpoint.
+   - Ensure your `.env` file (copied from `.env.example`) contains the correct API key and endpoint, or set them from the configuration screen.
 
 2. **Test Generation Errors:**
    - Verify that the HAR file contains valid API requests.

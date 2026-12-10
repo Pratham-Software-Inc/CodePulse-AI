@@ -11,8 +11,6 @@ const ENV_PATH = path.resolve(__dirname, '.env');
 export default defineConfig({
   plugins: [
     react(),
-  //  ViteRestart({ restart: ['.env'] }),
-
     {
       name: 'custom-env-middleware',
       configureServer(server) {

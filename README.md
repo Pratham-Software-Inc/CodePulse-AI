@@ -145,9 +145,7 @@ Successful connection will give OpenAI Generated Message Response.
 ```
 CodePulse-AI/
 ├── src/
-│   ├── api/           # API-related logic and helpers
 │   ├── components/    # React UI components
-│   ├── scripts/       # Scripts for test generation
 │   ├── services/      # Service modules (OpenAI, config, etc.)
 │   ├── types/         # TypeScript type definitions
 │   ├── utils/         # Utility functions (e.g., HAR parser)
@@ -156,9 +154,8 @@ CodePulse-AI/
 │   ├── index.css      # Global styles
 │   ├── main.tsx       # App entry point
 │   └── vite-env.d.ts  # Vite environment types
-├── tests/             # Test files
-├── test-results/      # Test result outputs
-├── playwright-report/ # Playwright test reports
+├── Playwright_/       # Sample Playwright framework (downloadable from the app)
+├── docs/              # Privacy policy page (GitHub Pages)
 ├── Dockerfile         # Docker configuration
 ├── package.json       # Project dependencies and scripts
 ├── README.md          # Project documentation
